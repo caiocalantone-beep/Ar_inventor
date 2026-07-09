@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Visualizador AR</title>
+    <script type="module" src="https://unpkg.com/@google/model-viewer/dist/model-viewer.min.js"></script>
+    <style>
+        body { margin: 0; }
+        model-viewer { width: 100vw; height: 100vh; background-color: #ffffff; }
+    </style>
+</head>
+<body>
+
+    <model-viewer 
+        id="viewer"
+        ar 
+        ar-modes="webxr scene-viewer quick-look" 
+        camera-controls 
+        auto-rotate>
+    </model-viewer>
+
+    <script>
+        const urlParams = new URLSearchParams(window.location.search);
+        const modelName = urlParams.get('model');
+        if (modelName) {
+            document.getElementById('viewer').src = modelName;
+        }
+    </script>
+</body>
+</html>
